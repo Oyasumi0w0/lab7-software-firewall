@@ -1,0 +1,15 @@
+{
+  "admin": {"host": "127.0.0.1", "port": 8081, "token": "lab7-secret"},
+  "logging": {"jsonl": "logs/events.jsonl", "db": "logs/events.db", "log_allowed": true},
+  "rules_file": "rules.json",
+  "default_action": "allow",
+  "recheck_sessions": true,
+  "services": [
+    {"name": "web",  "proto": "TCP", "listen_host": "0.0.0.0", "listen_port": 8080, "target_host": "127.0.0.1", "target_port": 9001},
+    {"name": "db",   "proto": "TCP", "listen_host": "0.0.0.0", "listen_port": 8082, "target_host": "127.0.0.1", "target_port": 9002},
+    {"name": "ssh-demo",  "proto": "TCP", "listen_host": "0.0.0.0", "listen_port": 8022, "target_host": "127.0.0.1", "target_port": 9001},
+    {"name": "smtp-demo", "proto": "TCP", "listen_host": "0.0.0.0", "listen_port": 8025, "target_host": "127.0.0.1", "target_port": 9001},
+    {"name": "rdp-demo",  "proto": "TCP", "listen_host": "0.0.0.0", "listen_port": 8389, "target_host": "127.0.0.1", "target_port": 9001},
+    {"name": "dns",  "proto": "UDP", "listen_host": "0.0.0.0", "listen_port": 5353, "target_host": "127.0.0.1", "target_port": 9003}
+  ]
+}

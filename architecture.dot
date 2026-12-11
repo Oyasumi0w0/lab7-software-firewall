@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; fontname="DejaVu Sans";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, fillcolor="#EEF3FA", color="#3B5B8C"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#555555"];
+  client [label="Клієнт\n(curl, nc, demo/client.py)", fillcolor="#FFF4E0", color="#B7791F"];
+  admin  [label="Адміністратор\n(fwctl.py / curl)", fillcolor="#FFF4E0", color="#B7791F"];
+  subgraph cluster_fw { label="firewall.py (один процес)"; fontname="DejaVu Sans"; style="rounded,dashed"; color="#888888";
+    tcp  [label="TCPProxy\n:8080, :8082"];
+    udp  [label="UDPProxy\n:5353"];
+    insp [label="Inspector\nперевірка in / out"];
+    rs   [label="RuleEngine (RuleSet)\nпріоритет → перший збіг\nRLock"];
+    cf   [label="Conflicts\nдублікати, тінь,\nперетини"];
+    mgr  [label="RuleManager\nзбереження, reload,\nwatcher файлу"];
+    api  [label="AdminAPI\nREST :8081\nX-Admin-Token"];
+    log  [label="EventLog\nJSONL + SQLite"];
+  }
+  targets [label="Цілі\nweb :9001, db :9002,\ndns(UDP) :9003", fillcolor="#E6F4EA", color="#2F7D46"];
+  rfile [label="rules.json", shape=note, fillcolor="#FFFFFF"];
+  files [label="logs/events.jsonl\nlogs/events.db", shape=note, fillcolor="#FFFFFF"];
+  an [label="analyze_logs.py\nпошук, статистика,\nаномалії", fillcolor="#F3E8FF", color="#6B46C1"];
+  client -> tcp; client -> udp;
+  tcp -> insp; udp -> insp; insp -> rs [label="decide()"];
+  tcp -> targets [label="allow"]; udp -> targets [label="allow"];
+  insp -> log [label="подія"];
+  admin -> api; api -> mgr; mgr -> rs; mgr -> cf; api -> log [label="пошук"];
+  mgr -> rfile [dir=both]; log -> files; files -> an;
+}

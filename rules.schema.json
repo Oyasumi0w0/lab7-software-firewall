@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Правило програмного брандмауера",
+  "type": "object",
+  "required": ["action"],
+  "additionalProperties": false,
+  "properties": {
+    "id":          {"type": "integer", "minimum": 1, "description": "Присвоюється автоматично"},
+    "action":      {"enum": ["allow", "deny"]},
+    "src_ip_cidr": {"type": "string", "default": "0.0.0.0/0", "description": "IP або мережа CIDR джерела"},
+    "dst_ip_cidr": {"type": "string", "default": "0.0.0.0/0", "description": "IP або мережа CIDR призначення"},
+    "src_port":    {"oneOf": [{"type": "integer", "minimum": 0, "maximum": 65535}, {"type": "string", "pattern": "^(any|\\d{1,5}(-\\d{1,5})?)$"}], "default": 0},
+    "dst_port":    {"oneOf": [{"type": "integer", "minimum": 0, "maximum": 65535}, {"type": "string", "pattern": "^(any|\\d{1,5}(-\\d{1,5})?)$"}], "default": 0},
+    "proto":       {"enum": ["TCP", "UDP", "ANY"], "default": "TCP"},
+    "direction":   {"enum": ["in", "out", "any"], "default": "any"},
+    "priority":    {"type": "integer", "default": 100, "description": "Менше число — вищий пріоритет"},
+    "enabled":     {"type": "boolean", "default": true},
+    "comment":     {"type": "string", "default": ""}
+  }
+}
